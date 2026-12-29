@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Answer of POST /v1/split-payments/<uetr>/merge",
+  "type": "object",
+  "required": ["uetr", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "uetr": {"type": "string"},
+    "status": {"enum": ["MERGED", "REJECTED"]},
+    "total": {"type": "string", "pattern": "^\\d+\\.\\d{2}$"},
+    "code": {"type": "string", "pattern": "^SP\\d{3}$"},
+    "message": {"type": "string"}
+  }
+}

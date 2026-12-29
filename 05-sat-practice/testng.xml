@@ -1,0 +1,6 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SAT practice">
+  <test name="api-and-sql"><classes><class name="sat.api.ExamApiSqlTest"/></classes></test>
+  <test name="ui-data-driven"><classes><class name="sat.ui.ExamUiTest"/></classes></test>
+  <test name="bdd"><classes><class name="sat.bdd.RunCucumberTest"/></classes></test>
+</suite>

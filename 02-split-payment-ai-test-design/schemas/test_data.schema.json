@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI-generated split-payment test data (shape only; business rules are in service/validators.py)",
+  "type": "object",
+  "required": ["uetr", "principal", "currency", "debtorIban", "banks"],
+  "additionalProperties": false,
+  "properties": {
+    "uetr": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+    "principal": {"type": "string", "pattern": "^\\d+\\.\\d{2}$"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "debtorIban": {"type": "string"},
+    "banks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["bic", "iban", "share"],
+        "additionalProperties": false,
+        "properties": {
+          "bic": {"type": "string"},
+          "iban": {"type": "string"},
+          "share": {"type": "string", "pattern": "^\\d+\\.\\d{2}$"}
+        }
+      }
+    }
+  }
+}

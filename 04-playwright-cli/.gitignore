@@ -1,0 +1,4 @@
+/.playwright/
+/.playwright-cli/
+/playwright/.auth/
+/blob-report/

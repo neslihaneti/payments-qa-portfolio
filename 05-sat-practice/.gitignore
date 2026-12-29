@@ -1,0 +1,4 @@
+target/
+load/results/
+load/report/
+load/jmeter.log

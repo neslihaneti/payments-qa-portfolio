@@ -1,0 +1,45 @@
+name: story-apps
+on: [push, pull_request]
+jobs:
+  case-management-error-codes:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 01-case-management-error-codes } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - run: mvn -B test
+  split-payment-ai-test-design:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 02-split-payment-ai-test-design } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt && pytest
+  playwright-mcp-agents:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 03-playwright-mcp-agents } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
+  playwright-cli:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 04-playwright-cli } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm test
+  sat-practice:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 05-sat-practice } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - run: mvn -B test          # Chrome is preinstalled on ubuntu-latest runners
